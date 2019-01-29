@@ -1,4 +1,4 @@
-All of the following documentation can be found within the `raisin.thread` table. 
+All of the following documentation refers to code within the `raisin.thread` table. 
 
 ***
 
