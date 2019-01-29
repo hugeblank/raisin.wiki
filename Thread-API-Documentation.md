@@ -54,3 +54,5 @@ All of the following documentation refers to code within the `raisin.thread` tab
   - _number_: thread ID
 - **Returns**
   - _table_: functions to perform thread actions
+
+***
