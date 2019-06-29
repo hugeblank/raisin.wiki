@@ -28,14 +28,14 @@ Additionally, before the 'dead' parameter, there is a listener parameter. This p
 
 `run`: Invokes execution of all threads and groups
 - **Parameters**
-  - _function_: Event listener function
+  - _function_: event listener function
   - _[number]_: amount of static threads to die before execution is halted | default: 0 (ignore dead)
 - **Returns**
   - _none_
 
 `runGroup`: Invokes execution of all threads within a single group
 - **Parameters**
-  - _function_: Event listener function
+  - _function_: event listener function
   - _group_: group object
   - _[number]_: amount of static threads to die before execution is halted | default: 0 (ignore dead)
 - **Returns**
