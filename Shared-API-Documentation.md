@@ -33,3 +33,11 @@ All of the following documentation refers to code found within both groups and t
   - _number_: execution priority
 
 ***
+
+`remove`: Wipes instance from memory preventing it from being executed again 
+- **Parameters**
+  - _none_
+- **Returns**
+  - _boolean_: whether the operation succeeded or not (should always be true)
+
+***
