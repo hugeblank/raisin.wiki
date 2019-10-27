@@ -19,7 +19,7 @@ All of the following documentation refers to code strictly in the `raisin` table
 
 ## Manager Functions
 
-All of the following documentation refers to code within the `raisin.manager` table. Currently there is only two functions, however more will be added should there be a need for more.
+All of the following documentation refers to code within the `raisin.manager` table. Currently there are only three (technically 2) functions, however more will be added should there be a need for more.
 
 In all manager functions there is a parameter that returns when a certain amount of threads are dead. This parameter only counts threads that were added before the manager began execution. These threads are classified as 'static threads', meaning that ones that are created during execution are classified as 'dynamic threads'. 
 
@@ -38,6 +38,12 @@ Additionally, before the 'dead' parameter, there is a listener parameter. This p
   - _function_: event listener function
   - _group_: group object
   - _[number]_: amount of static threads to die before execution is halted | default: 0 (ignore dead)
+- **Returns**
+  - _none_
+
+`halt`: Breaks out of manager
+- **Parameters**
+  - _none_ 
 - **Returns**
   - _none_
 ***
