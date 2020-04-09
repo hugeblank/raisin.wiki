@@ -1,7 +1,15 @@
-## Base Functions
+## Create A Manager
+To access what's fun about Raisin the manager function needs to be called:
+`manager`: Creates a new manager
+- **Parameters**
+  - _function_: Listener function (ex: [os.pullEvent](http://www.computercraft.info/wiki/Os.pullEvent))
+- **Returns**
+  - _manager_: Manager object
 
-All of the following documentation refers to code strictly in the `raisin` table.
+
 ***
+## Manager Functions
+All of the following documentation is for what is returned by the `manager` function.
 
 `thread`: Creates a new thread
 - **Parameters**
@@ -17,13 +25,24 @@ All of the following documentation refers to code strictly in the `raisin` table
 - **Returns**
   - _group_: Raisin group object with exposed functions, as documented [here](https://github.com/hugeblank/raisin/wiki/Shared-API-Documentation)
 
-## Manager Functions
+`run`: Executes the manager
+- **Parameters**
+  - _[number]_: Amount of static threads to die before execution is halted | default: 0 (ignore dead)
+- **Returns**
+  - _none_
 
-All of the following documentation refers to code within the `raisin.manager` table. Currently there are only three (technically 2) functions, however more will be added should there be a need for more.
+`halt`: Breaks out of execution, exposed when the manager is running
+- **Parameters**
+  - _none_ 
+- **Returns**
+  - _none_
 
-In all manager functions there is a parameter that returns when a certain amount of threads are dead. This parameter only counts threads that were added before the manager began execution. These threads are classified as 'static threads', meaning that ones that are created during execution are classified as 'dynamic threads'. 
+## Notes on the Manager
 
-Additionally, before the 'dead' parameter, there is a listener parameter. This parameter is a function that listens for or creates events to be given to the threads. An example of an optimal event listener would be ComputerCraft's [os.pullEvent](http://www.computercraft.info/wiki/Os.pullEvent) function. 
+In addition to the functions shared between groups and threads, groups have an additional `run` function that is identical to the managers `run` function. 
+
+In all runner functions there is a parameter that returns when a certain amount of threads are dead. This parameter only counts threads that were added before the manager began execution. These threads are classified as 'static threads', meaning that ones that are created during execution are classified as 'dynamic threads'. 
+
 ***
 
 `run`: Invokes execution of all threads and groups
@@ -32,18 +51,3 @@ Additionally, before the 'dead' parameter, there is a listener parameter. This p
   - _[number]_: amount of static threads to die before execution is halted | default: 0 (ignore dead)
 - **Returns**
   - _none_
-
-`runGroup`: Invokes execution of all threads within a single group
-- **Parameters**
-  - _function_: event listener function
-  - _group_: group object
-  - _[number]_: amount of static threads to die before execution is halted | default: 0 (ignore dead)
-- **Returns**
-  - _none_
-
-`halt`: Breaks out of manager
-- **Parameters**
-  - _none_ 
-- **Returns**
-  - _none_
-***
