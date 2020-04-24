@@ -1,5 +1,6 @@
 ## Create A Manager
 To access what's fun about Raisin the manager function needs to be called:
+
 `manager`: Creates a new manager
 - **Parameters**
   - _function_: Listener function (ex: [os.pullEvent](http://www.computercraft.info/wiki/Os.pullEvent))
