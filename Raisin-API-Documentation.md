@@ -12,43 +12,85 @@ To access what's fun about Raisin the manager function needs to be called:
 ## Manager Functions
 All of the following documentation is for what is returned by the `manager` function.
 
+See the "Details on the Manager" section below for more information/explanation on the objects/functions at play.
+
 `thread`: Creates a new thread
 - **Parameters**
   - _function_: Function to be executed as a coroutine
   - _[number]_: Priority of thread | Default: 0
-  - _[group]_: Raisin group for this thread to be placed in | Default: Internal group
 - **Returns**
-  - _thread_: Raisin thread object with exposed functions, as documented [here](https://github.com/hugeblank/raisin/wiki/Shared-API-Documentation)
+  - _thread_: Raisin thread object with exposed common functions
 
 `group`: Creates a new group
 - **Parameters**
+  - _function_: onDeath function (See below)
   - _[number]_: Priority of group | Default: 0
 - **Returns**
-  - _group_: Raisin group object with exposed functions, as documented [here](https://github.com/hugeblank/raisin/wiki/Shared-API-Documentation)
+  - _group_: Raisin group object with exposed common functions
 
 `run`: Executes the manager
 - **Parameters**
-  - _[number]_: Amount of static threads to die before execution is halted | default: 0 (ignore dead)
+  - _function_: onDeath function (See below)
 - **Returns**
   - _none_
-
-`halt`: Breaks out of execution, exposed when the manager is running
-- **Parameters**
-  - _none_ 
-- **Returns**
-  - _none_
-
-## Notes on the Manager
-
-In addition to the functions shared between groups and threads, groups have an additional `run` function that is identical to the managers `run` function. 
-
-In all runner functions there is a parameter that returns when a certain amount of threads are dead. This parameter only counts threads that were added before the manager began execution. These threads are classified as 'static threads', meaning that ones that are created during execution are classified as 'dynamic threads'. 
 
 ***
+## Details on the Manager
 
-`run`: Invokes execution of all threads and groups
+The thread object as provided in the `thread` function features the [common](https://github.com/hugeblank/raisin/wiki/Common-API-Documentation) state and priority functions.
+
+The group object as provided in the `group` function is just a wrapped sub-manager within a thread, meaning that there is no difference in API function names between a group and the main manager, and feature the same [common](https://github.com/hugeblank/raisin/wiki/Common-API-Documentation) state and priority functions as thread objects (hence why they're common).
+
+Both the `run` and `group` calls request for a `onDeath` function. The `onDeath` function is a simple function that gets called whenever a thread dies during execution.
+
+### The onDeath Function
+
+`onDeath`: Determine whether to stop execution based on the incoming dead thread
 - **Parameters**
-  - _function_: event listener function
-  - _[number]_: amount of static threads to die before execution is halted | default: 0 (ignore dead)
+  - _[thread]_: Raisin thread object that died
+  - _[table]_: Table of all remaining living threads
+  - _[table]_: Table of all remaining living threads that were defined before the `run` call
 - **Returns**
+  - _boolean_: Whether or not to stop execution
+
+### onDeath Constructors
+
+In the main manager there are several `onDeath` function constructors to fit several use cases, for ease of use. These functions _return_ the `onDeath` function and are not the function themselves. They can be found by accessing `manager.onDeath.<name>`
+
+Note that the `waitForN` set of functions listed here if passed `1` will wait for any thread to die of the matching criteria (before/after run-time). Use this if you're looking for a `waitForAny` style of constructor.
+
+`waitForAll`: Wait for all threads to die
+- **Parameters**
   - _none_
+- **Returns**
+  - _function_: onDeath function
+
+`waitForN`: Wait for N threads to die
+- **Parameters**
+  - _number_: Number of threads to wait for before dying
+- **Returns**
+  - _function_: onDeath function
+
+`waitForAllInit`: Wait for all threads to die that were created before run-time
+- **Parameters**
+  - _none_
+- **Returns**
+  - _function_: onDeath function
+
+`waitForNInit`: Wait for N threads to die that were created before run-time
+- **Parameters**
+  - _number_: Number of threads to wait for before dying
+- **Returns**
+  - _function_: onDeath function
+
+`waitForAllRuntime`: Wait for all threads to die that were created after run-time
+- **Parameters**
+  - _none_
+- **Returns**
+  - _function_: onDeath function
+
+`waitForNRuntime`: Wait for N threads to die that were created after run-time
+- **Parameters**
+  - _number_: Number of threads to wait for before dying
+- **Returns**
+  - _function_: onDeath function

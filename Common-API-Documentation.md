@@ -1,4 +1,4 @@
-All of the following documentation refers to code found within both groups and threads alike. Instead of saying "thread and/or group", the items that use these functions will be called instances.
+All of the following documentation refers to code found within both groups and threads alike. Instead of saying "thread and/or group", the objects that use these functions will be called instances.
 
 ***
 
@@ -38,6 +38,6 @@ All of the following documentation refers to code found within both groups and t
 - **Parameters**
   - _none_
 - **Returns**
-  - _boolean_: whether the operation succeeded or not (should always be true)
+  - _boolean_: success (returns false if thread was already removed)
 
 ***
