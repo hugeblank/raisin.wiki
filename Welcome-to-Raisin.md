@@ -1,4 +1,4 @@
-NOTE: This documentation was written with the expectation that you're familiar with the Minecraft mod [ComputerCraft](http://www.computercraft.info/). If you are, give yourself a pat on the back, if not, don't worry. As long as you understand Lua things should make sense.
+NOTE: This documentation was written with the expectation that you're familiar with the Minecraft mod [ComputerCraft](https://tweaked.cc/). If you are, give yourself a pat on the back, if not, don't worry. As long as you understand Lua things should make sense.
 
 Welcome to Raisin! Just a note before we dive into this, I understand that coroutines are not considered the easiest thing in the world, and if you're one of those people that just don't understand them don't worry, we all were there too at one point or another. If I have done my job right, I think that this API should be straightforward and easy to understand without having the foggiest idea of what coroutines are. As a matter of fact this may be able to aid in your bridging the gap from being a "parallel scrub" to a "coroutine supreme". As such, the documentation will be designed with this in mind.
 
