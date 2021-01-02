@@ -18,6 +18,7 @@ See the "Details on the Manager" section below for more information/explanation 
 - **Parameters**
   - _function_: Function to be executed as a coroutine
   - _[number]_: Priority of thread | Default: 0
+  - _[table]_: Event buffer whitelist | Default: empty table
 - **Returns**
   - _thread_: Raisin thread object with exposed common functions
 
@@ -25,6 +26,7 @@ See the "Details on the Manager" section below for more information/explanation 
 - **Parameters**
   - _function_: onDeath function (See below)
   - _[number]_: Priority of group | Default: 0
+  - _[table]_: Event buffer whitelist | Default: empty table
 - **Returns**
   - _group_: Raisin group object with exposed common functions
 
@@ -40,6 +42,8 @@ See the "Details on the Manager" section below for more information/explanation 
 The thread object as provided in the `thread` function features the [common](https://github.com/hugeblank/raisin/wiki/Common-API-Documentation) state and priority functions.
 
 The group object as provided in the `group` function is just a wrapped sub-manager within a thread, meaning that there is no difference in API function names between a group and the main manager, and feature the same [common](https://github.com/hugeblank/raisin/wiki/Common-API-Documentation) state and priority functions as thread objects (hence why they're common).
+
+The event buffer whitelist is a list of events that the manager should exlusively pass onto the thread event buffer while it's disabled. This is especially useful when combined with ComputerCrafts event system. For example, a thread or group that is paused may have been both waiting on a websocket message, as well as updating the screen. The thread you want to pause does both, but you still want it to receive socket events.
 
 Both the `run` and `group` calls request for a `onDeath` function. The `onDeath` function is a simple function that gets called whenever a thread dies during execution.
 
